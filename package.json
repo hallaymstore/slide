@@ -1,0 +1,21 @@
+{
+  "name": "hallaym-edu",
+  "version": "1.0.0",
+  "description": "HALLAYM edu - Masofaviy Ta'lim Platformasi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "education",
+    "online-learning",
+    "video-conferencing",
+    "uzbekistan"
+  ],
+  "author": "HALLAYM Team",
+  "license": "MIT",
+  "engines": {
+    "node": "22.22.0"
+  }
+}
