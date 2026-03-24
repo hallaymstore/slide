@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HALLAYM edu - Investor Pitch Deck</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+        }
+        
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-text span {
+            color: #22c55e;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-size: 13px;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #22c55e;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            z-index: 10;
+        }
+        
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .hero-left {
+            flex: 1;
+            max-width: 55%;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title {
+            font-size: 52px; /* Adjusted from 42px to match screenshot */
+            font-weight: 800;
+            color: #1f2937;
+            line-height: 1.1; /* Adjusted from 1.2 to match screenshot */
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1f2937;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hero-right {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #22c55e;
+            font-size: 14px;
+        }
+        
+        .feature-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        
+        .investment-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .investment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .investment-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .investment-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #22c55e;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .investment-item {
+            background: rgba(249, 250, 251, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .investment-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+        
+        .investment-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .investment-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .investment-bar-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            border-radius: 2px;
+        }
+        
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .pilot-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .pilot-badge {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #22c55e;
+            font-weight: 600;
+        }
+        
+        .pilot-text {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .contact-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="background-pattern"></div>
+<div class="navbar">
+<div class="logo">
+<div class="logo-icon">
+<i class="fas fa-graduation-cap"></i>
+</div>
+<div class="logo-text">HALLAYM<span>.edu</span></div>
+</div>
+<div class="nav-links">
+<a class="nav-link" href="#">Imkoniyatlar</a>
+<a class="nav-link" href="#">Qanday ishlaydi</a>
+<a class="nav-link" href="#">Xizmatlar</a>
+<a class="nav-link" href="#">FAQ</a>
+<button class="nav-btn">Kirish</button>
+</div>
+</div>
+<div class="main-content">
+<div class="hero-section">
+<div class="hero-left">
+<div class="hero-badge">
+<i class="fas fa-rocket"></i>
+<span>Pilot rejimida ishlayapti</span>
+</div>
+<h1 class="hero-title">
+                        Universitet hayoti uchun <br/> <!-- Added BR to match screenshot line break -->
+<span class="highlight">bitta platforma</span><br/>
+                        Real-time video dars + <br/> <!-- Added BR to match screenshot line break -->
+                        hamjamiyat + xizmatlar
+                    </h1>
+<p class="hero-subtitle">
+                        HALLAYM edu — talabalar va ustozlar uchun ultra zamonaviy ta'lim ekotizimi. 
+                        Kanallar, guruhlar, real-time chat, xizmatlar bozori va campus signal tizimi.
+                    </p>
+<div class="hero-stats">
+<div class="stat-item">
+<div class="stat-value">5,000+</div>
+<div class="stat-label">Faol foydalanuvchi</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">50+</div>
+<div class="stat-label">Universitetlar</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">98%</div>
+<div class="stat-label">Qoniqish darajasi</div>
+</div>
+</div>
+<div class="cta-buttons">
+<button class="btn-primary">
+<i class="fas fa-play"></i>
+                            Demo ko'rish
+                        </button>
+<button class="btn-secondary">
+<i class="fas fa-file-alt"></i>
+                            Batafsil
+                        </button>
+</div>
+</div>
+<div class="hero-right">
+<div class="feature-card">
+<div class="feature-header">
+<div class="feature-icon">
+<i class="fas fa-video"></i>
+</div>
+<div class="feature-title">Real-time video dars</div>
+</div>
+<div class="feature-desc">
+                            Bir dars davomida bir nechta foydalanuvchini qamrab olish imkoniyati
+                        </div>
+</div>
+<div class="feature-card">
+<div class="feature-header">
+<div class="feature-icon">
+<i class="fas fa-users"></i>
+</div>
+<div class="feature-title">Hamjamiyat platformasi</div>
+</div>
+<div class="feature-desc">
+                            Kanallar, guruhlar, sharhlash va like tizimi
+                        </div>
+</div>
+<div class="feature-card">
+<div class="feature-header">
+<div class="feature-icon">
+<i class="fas fa-briefcase"></i>
+</div>
+<div class="feature-title">Xizmatlar bozori</div>
+</div>
+<div class="feature-desc">
+                            Tutorlik, tarjima, dizayn xizmatlari
+                        </div>
+</div>
+</div>
+</div>
+<div class="investment-section">
+<div class="investment-header">
+<div class="investment-title">
+<i class="fas fa-money-bill-wave" style="color: #22c55e; margin-right: 8px;"></i>
+                        Investitsiya so'rovi: $100,000
+                    </div>
+<div class="investment-amount">$100,000</div>
+</div>
+<div class="investment-grid">
+<div class="investment-item">
+<div class="investment-label">Muhandislik</div>
+<div class="investment-value">$35,000 (35%)</div>
+<div class="investment-bar">
+<div class="investment-bar-fill" style="width: 35%"></div>
+</div>
+</div>
+<div class="investment-item">
+<div class="investment-label">Go-to-Market</div>
+<div class="investment-value">$20,000 (20%)</div>
+<div class="investment-bar">
+<div class="investment-bar-fill" style="width: 20%"></div>
+</div>
+</div>
+<div class="investment-item">
+<div class="investment-label">Cloud/DevOps</div>
+<div class="investment-value">$15,000 (15%)</div>
+<div class="investment-bar">
+<div class="investment-bar-fill" style="width: 15%"></div>
+</div>
+</div>
+<div class="investment-item">
+<div class="investment-label">Xavfsizlik</div>
+<div class="investment-value">$10,000 (10%)</div>
+<div class="investment-bar">
+<div class="investment-bar-fill" style="width: 10%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-section">
+<div class="pilot-info">
+<div class="pilot-badge">
+<i class="fas fa-university"></i>
+                        QDTU Pilot
+                    </div>
+<div class="pilot-text">
+                        Qarshi davlat texnika universitetida amaliyotda qo'llanilmoqda
+                    </div>
+</div>
+<div class="contact-info">
+<i class="fas fa-globe"></i>
+<span>edu.hallaym.site</span>
+<span style="margin: 0 10px;">|</span>
+<i class="fas fa-envelope"></i>
+<span>contact@hallaym.edu</span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
